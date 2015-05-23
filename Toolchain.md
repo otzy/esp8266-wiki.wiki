@@ -37,6 +37,14 @@ cd crosstool-NG
 ./ct-ng build
 PATH=$PWD/builds/xtensa-lx106-elf/bin:$PATH
 ```
+It makes sense to edit your ~/.profile, otherwise you will need to set PATH every time you open new terminal.
+add following lines in the file
+```
+#Xtensa for ESP8266
+if [ -d "/opt/Espressif/crosstool-NG/builds/xtensa-lx106-elf/bin" ] ; then
+    PATH="/opt/Espressif/crosstool-NG/builds/xtensa-lx106-elf/bin:$PATH"
+fi
+```
 
 If you install crosstool-NG outside of the build directory (by changing `--prefix` above), you need to copy `local-patches/` and `overlays/` to `<prefix>/lib/ct-ng.1.20.0/`
 
@@ -49,12 +57,17 @@ Note the default `xtensa-lx106-elf` configuration installs the compiler in `${CT
 
 ```
 cd /opt/Espressif
-wget -O esp_iot_sdk_v0.9.3_14_11_21.zip https://github.com/esp8266/esp8266-wiki/raw/master/sdk/esp_iot_sdk_v0.9.3_14_11_21.zip
-wget -O esp_iot_sdk_v0.9.3_14_11_21_patch1.zip https://github.com/esp8266/esp8266-wiki/raw/master/sdk/esp_iot_sdk_v0.9.3_14_11_21_patch1.zip
-unzip esp_iot_sdk_v0.9.3_14_11_21.zip
-unzip esp_iot_sdk_v0.9.3_14_11_21_patch1.zip
-mv esp_iot_sdk_v0.9.3 ESP8266_SDK
+wget -O esp_iot_sdk_v1.0.1_b1_15_04_02.zip https://github.com/esp8266/esp8266-wiki/raw/master/sdk/esp_iot_sdk_v1.0.1_b1_15_04_02.zip
+unzip esp_iot_sdk_v1.0.1_b1_15_04_02.zip
+mv esp_iot_sdk_v1.0.1_b1 ESP8266_SDK
 mv License ESP8266_SDK/
+```
+##Simlinks
+esp_iot_sdk_v1.0.1_b1_15_04_02 requires different filenames in toolchain
+
+```
+sudo ln -s /opt/Espressif/crosstool-NG/builds/xtensa-lx106-elf/bin/xtensa-lx106-elf-objdump /opt/Espressif/crosstool-NG/builds/xtensa-lx106-elf/bin/xt-objdump
+sudo ln -s /opt/Espressif/crosstool-NG/builds/xtensa-lx106-elf/bin/xtensa-lx106-elf-nm /opt/Espressif/crosstool-NG/builds/xtensa-lx106-elf/bin/xt-nm
 ```
 
 ##Patching
